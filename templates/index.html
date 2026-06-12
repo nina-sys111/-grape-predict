@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>阳光玫瑰果实品质智能评估平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=ui20260612" />
+</head>
+<body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="grain"></div>
+
+    <main class="shell">
+        <header class="hero panel-dark">
+            <nav class="topbar">
+                <a class="brand" href="#">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7.5 9.5c1.8-3.8 5.2-5.7 10.2-5.7-1.1 3.9-3.7 6-7.8 6.4"/>
+                            <path d="M8.2 9.9C5.6 10.5 4 12.4 4 15.1 4 18.2 6.5 21 10 21s6-2.8 6-5.9c0-2.8-1.6-4.7-4.4-5.3"/>
+                            <path d="M10 7.5v3.1"/>
+                        </svg>
+                    </span>
+                    <span>GrapeLab</span>
+                </a>
+
+                <div class="nav-pills" aria-label="平台能力">
+                    <span><i data-icon="cpu"></i>多模型回归</span>
+                    <span><i data-icon="scan"></i>图像特征</span>
+                    <span><i data-icon="flask"></i>Lab 色彩</span>
+                </div>
+            </nav>
+
+            <section class="hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Shine Muscat Quality Intelligence</p>
+                    <h1>阳光玫瑰果实品质智能评估平台</h1>
+                    <p class="lead">
+                        基于图像颜色特征、Lab 色彩参数与多模型回归算法，实现 TSS 与 TA 的快速预测。
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#workspace" class="primary-link">进入检测工作台</a>
+                        <span class="hero-note">支持图像预测、Lab 成熟度预测与多模型对比输出</span>
+                    </div>
+                </div>
+
+                <div class="instrument-visual" aria-hidden="true">
+                    <div class="scope-ring ring-one"></div>
+                    <div class="scope-ring ring-two"></div>
+                    <div class="scope-grid"></div>
+
+                    <div class="grape-cluster">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="readout readout-tss">
+                        <small>TSS</small>
+                        <strong>°Brix</strong>
+                    </div>
+
+                    <div class="readout readout-ta">
+                        <small>TA</small>
+                        <strong>%</strong>
+                    </div>
+                </div>
+            </section>
+        </header>
+
+        <section class="process-strip" aria-label="预测流程">
+            <article>
+                <span>01</span>
+                <strong>选择预测方式</strong>
+                <small>图像上传或 Lab 参数输入</small>
+            </article>
+            <article>
+                <span>02</span>
+                <strong>配置模型</strong>
+                <small>单模型或多模型对比</small>
+            </article>
+            <article>
+                <span>03</span>
+                <strong>输入样本</strong>
+                <small>果粒图像 / maturity + Lab</small>
+            </article>
+            <article>
+                <span>04</span>
+                <strong>查看结果</strong>
+                <small>TSS、TA 与模型输出</small>
+            </article>
+        </section>
+
+        <section class="mode-section card elevated">
+            <div class="section-head">
+                <div class="step-badge">01</div>
+                <div>
+                    <h2>选择预测方式</h2>
+                    <p>选择图像上传或 Lab 参数输入，系统将自动匹配对应预测流程。</p>
+                </div>
+            </div>
+
+            <div class="mode-grid">
+                <button class="mode-card active" data-mode="image" type="button">
+                    <span class="icon-bubble"><i data-icon="image"></i></span>
+                    <strong>图像特征预测</strong>
+                    <small>上传果粒图像，自动完成去背景、环带颜色特征提取与模型预测。</small>
+                    <em>Image → Feature → TSS / TA</em>
+                </button>
+
+                <button class="mode-card" data-mode="lab" type="button">
+                    <span class="icon-bubble"><i data-icon="palette"></i></span>
+                    <strong>Lab 色彩预测</strong>
+                    <small>输入 maturity 1-7 与 L*、a*、b* 参数，基于结构化模型输出结果。</small>
+                    <em>maturity + L*a*b* → TSS / TA</em>
+                </button>
+            </div>
+        </section>
+
+        <section class="workspace" id="workspace">
+            <aside class="config-panel card">
+                <div class="section-head compact">
+                    <div class="step-badge">02</div>
+                    <div>
+                        <h2>配置模型</h2>
+                        <p>选择单一模型，或开启多模型对比查看不同算法结果。</p>
+                    </div>
+                </div>
+
+                <div class="model-info" id="modelInfo">
+                    <span class="model-info-icon"><i data-icon="tree"></i></span>
+                    <div>
+                        <strong>当前模型：RF</strong>
+                        <small>鲁棒性较强，适合小样本与非线性关系，推荐作为工程默认模型。</small>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>预测模型</label>
+
+                    <div class="model-options" id="imageModelOptions">
+                        <button class="chip" data-model="auto" type="button"><i data-icon="spark"></i>自动推荐</button>
+                        <button class="chip" data-model="PLSR" type="button">PLSR</button>
+                        <button class="chip" data-model="SVR" type="button">SVR</button>
+                        <button class="chip active" data-model="RF" type="button">RF</button>
+                        <button class="chip" data-model="NN" type="button">NN</button>
+                        <button class="chip" data-model="CNN" type="button">CNN</button>
+                    </div>
+
+                    <div class="model-options hidden" id="labModelOptions">
+                        <button class="chip" data-model="auto" type="button"><i data-icon="spark"></i>自动推荐</button>
+                        <button class="chip" data-model="Linear" type="button">Linear</button>
+                        <button class="chip" data-model="SVR" type="button">SVR</button>
+                        <button class="chip active" data-model="RF" type="button">RF</button>
+                        <button class="chip" data-model="NN" type="button">NN</button>
+                    </div>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <strong>多模型对比</strong>
+                        <small>同时输出所有可用模型结果</small>
+                    </div>
+                    <label class="switch">
+                        <input id="compareAll" type="checkbox" />
+                        <span></span>
+                    </label>
+                </div>
+
+                <div class="image-extra" id="imageExtra">
+                    <div class="toggle-row soft">
+                        <div>
+                            <strong>加入时间特征</strong>
+                            <small>需与训练模型特征维度保持一致</small>
+                        </div>
+                        <label class="switch">
+                            <input id="useTime" type="checkbox" />
+                            <span></span>
+                        </label>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="imageTime">采后时间 / time</label>
+                        <input id="imageTime" type="number" step="1" value="4" />
+                    </div>
+                </div>
+
+                <div class="lab-extra hidden" id="labExtra">
+                    <div class="field-group">
+                        <label>时间点</label>
+                        <div class="segmented" id="labTimeOptions">
+                            <button class="active" data-time="0" type="button">0 d</button>
+                            <button data-time="2" type="button">2 d</button>
+                            <button data-time="4" type="button">4 d</button>
+                            <button data-time="6" type="button">6 d</button>
+                        </div>
+                    </div>
+
+                    <div class="field-group maturity-field">
+                        <label>成熟度等级 <b id="maturityValue">4</b></label>
+                        <input id="maturityRange" class="maturity-range" type="range" min="1" max="7" step="1" value="4" />
+                        <div class="range-scale">
+                            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="input-panel card">
+                <div class="section-head compact">
+                    <div class="step-badge">03</div>
+                    <div>
+                        <h2>输入样本</h2>
+                        <p id="inputSubtitle">上传果粒图片，系统将进行图像检测与特征提取。</p>
+                    </div>
+                </div>
+
+                <div class="image-input" id="imageInputPanel">
+                    <div class="drop-zone detector" id="dropZone">
+                        <input id="fileInput" type="file" accept="image/*" hidden />
+
+                        <div class="corner tl"></div>
+                        <div class="corner tr"></div>
+                        <div class="corner bl"></div>
+                        <div class="corner br"></div>
+                        <div class="scan-line"></div>
+
+                        <span class="drop-icon"><i data-icon="scan"></i></span>
+                        <h3>拖拽果粒图片至检测舱</h3>
+                        <p>支持 JPG / PNG / BMP / TIFF，用于提取果粒颜色与环带特征。</p>
+                        <button id="selectBtn" class="primary-btn" type="button">上传果粒图像</button>
+                    </div>
+
+                    <div class="preview-box hidden" id="previewBox">
+                        <div class="preview-head">
+                            <div>
+                                <strong>图像预览</strong>
+                                <small>已载入待预测样本</small>
+                            </div>
+                            <button id="resetImageBtn" class="text-btn" type="button">重新上传</button>
+                        </div>
+                        <div class="preview-stage">
+                            <img id="previewImage" alt="上传图片预览" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-input hidden" id="labInputPanel">
+                    <div class="lab-layout">
+                        <div class="lab-console">
+                            <div class="console-head">
+                                <i data-icon="sliders"></i>
+                                <strong>Lab 参数面板</strong>
+                            </div>
+
+                            <div class="lab-form">
+                                <label>
+                                    <span>L* 明度</span>
+                                    <input id="lValue" type="number" step="0.01" placeholder="例如 62.35" />
+                                </label>
+                                <label>
+                                    <span>a* 红绿轴</span>
+                                    <input id="aValue" type="number" step="0.01" placeholder="例如 -8.50" />
+                                </label>
+                                <label>
+                                    <span>b* 黄蓝轴</span>
+                                    <input id="bValue" type="number" step="0.01" placeholder="例如 31.20" />
+                                </label>
+                                <label>
+                                    <span>c* 色度</span>
+                                    <input id="cValue" type="text" readonly value="--" />
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="maturity-card">
+                            <div class="console-head">
+                                <i data-icon="gauge"></i>
+                                <strong>成熟度参考</strong>
+                            </div>
+                            <p>当前采用 1-7 共七个成熟度等级，请根据实验标签或参考图选择。</p>
+                            <div class="maturity-ladder">
+                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                            </div>
+                            <div class="maturity-caption">
+                                <span>低成熟</span>
+                                <span>高成熟</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="predictBtn" class="predict-btn" type="button">
+                    <i data-icon="play"></i>开始智能预测
+                </button>
+
+                <div id="messageBox" class="message-box"></div>
+            </section>
+        </section>
+
+        <section class="loading-panel card hidden" id="loadingPanel">
+            <div class="loading-grid">
+                <div class="scanner"></div>
+                <div>
+                    <h2>正在分析样本特征</h2>
+                    <p>正在调用模型完成 TSS / TA 预测，请稍候...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="result-panel report-card hidden" id="resultPanel">
+            <div class="report-head">
+                <div class="section-head compact no-margin">
+                    <div class="step-badge">04</div>
+                    <div>
+                        <h2>检测报告</h2>
+                        <p id="resultSubtitle">查看 TSS、TA 以及各模型输出结果。</p>
+                    </div>
+                </div>
+                <button id="clearResultBtn" class="text-btn" type="button">清空结果</button>
+            </div>
+
+            <div class="result-cards">
+                <article class="metric tss">
+                    <div class="metric-icon"><i data-icon="droplet"></i></div>
+                    <small>可溶性固形物 TSS</small>
+                    <strong id="tssValue">--</strong>
+                    <span>°Brix</span>
+                </article>
+
+                <article class="metric ta">
+                    <div class="metric-icon"><i data-icon="flask"></i></div>
+                    <small>可滴定酸 TA</small>
+                    <strong id="taValue">--</strong>
+                    <span>%</span>
+                </article>
+
+                <article class="metric info">
+                    <div class="metric-icon"><i data-icon="cpu"></i></div>
+                    <small>当前模型</small>
+                    <strong id="modelValue">--</strong>
+                    <span id="modeValue">--</span>
+                </article>
+            </div>
+
+            <div class="meta-grid" id="metaGrid"></div>
+
+            <div class="compare-table-wrap">
+                <div class="table-title">
+                    <h3>多模型输出</h3>
+                    <span>Model Comparison</span>
+                </div>
+
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>模型</th>
+                            <th>TSS</th>
+                            <th>TA</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compareBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=ui20260612"></script>
+</body>
+</html>
